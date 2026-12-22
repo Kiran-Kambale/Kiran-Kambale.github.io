@@ -30,3 +30,12 @@ Open http://localhost:8000.
 ## Content integrity
 
 No employment dates, email address, phone number, certifications, technical notes, performance benchmarks, or project deployment claims have been invented. Skill entries intentionally do not imply equal proficiency across every technology. PGOS and AIDB are labelled as research initiatives.
+
+## Knowledge base resource
+
+The first knowledge-base entry is available at:
+
+- `knowledge-base/postgresql-internals.html` — resource landing page with chapter outline and embedded PDF viewer.
+- `assets/knowledge-base/postgresql-internals-basics-to-advanced.pdf` — original 65-page study PDF.
+
+The portfolio links to the PDF as a study reference. Before publishing the PDF publicly, confirm that you created it or have permission to redistribute it. If it is third-party material, use an authorized source link or replace it with original notes written in your own words.
