@@ -25,8 +25,8 @@
       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=3" />
-    <script defer src="script.js?v=3"></script>
+    <link rel="stylesheet" href="styles.css?v=2" />
+    <script defer src="script.js?v=2"></script>
   </head>
   <body>
     <a class="skip-link" href="#home">Skip to content</a>
@@ -50,7 +50,7 @@
       </button>
       <nav id="main-nav" class="nav" aria-label="Main navigation">
         <a href="#about">About</a><a href="#expertise">Expertise</a
-        ><a href="#work">How I work</a><a href="#experience">Experience</a><a href="#cases">Incidents</a><a href="#writing">Writing</a><a href="#projects">Projects</a
+        ><a href="#work">How I work</a><a href="#experience">Experience</a><a href="#projects">Projects</a
         ><a href="#notes">Knowledge</a>
         <a class="nav-contact" href="#contact">Let's connect <span>↗</span></a>
       </nav>
@@ -112,7 +112,7 @@
 
       <section class="metrics section-wrap" aria-label="Career highlights">
         <div>
-          <strong>400<span>+</span></strong
+          <strong>100<span>+</span></strong
           ><small>PRODUCTION INCIDENTS RESOLVED</small>
         </div>
         <div>
@@ -341,7 +341,7 @@
                   Provide L2/L3 PostgreSQL production support across multiple
                   customer environments.
                 </li>
-                <li>Resolved 400+ production incidents within SLA.</li>
+                <li>Resolved 100+ production incidents within SLA.</li>
                 <li>
                   Reduced mean incident resolution time by 30% through
                   structured troubleshooting and root cause analysis.
@@ -413,19 +413,7 @@
         </div>
       </section>
 
-      <section class="section-wrap section-block" id="cases"><div class="section-heading"><div><span class="section-kicker">FROM PRODUCTION</span><h2>Incidents and<br><em>how I handled them.</em></h2></div><p class="section-intro">Anonymised summaries. Select one to read the steps.</p></div>
-<details class="case"><summary><span>💽 Storage</span>Disk alert while the database looked healthy</summary><ol><li>Received and acknowledged the disk alert.</li><li>Connected to the instance and ran database health checks. They were normal, but usage kept rising.</li><li>Checked replication slots and found retained WAL increasing.</li><li>Checked slot status, shared the findings with the customer and worked through the fix with them.</li><li>Kept a storage increase available as a safeguard.</li></ol><p class="k">Typical check</p><pre><code>SELECT slot_name, slot_type, active,
-       pg_size_pretty(pg_wal_lsn_diff(pg_current_wal_lsn(), restart_lsn)) AS retained_wal
-FROM pg_replication_slots
-ORDER BY pg_wal_lsn_diff(pg_current_wal_lsn(), restart_lsn) DESC NULLS LAST;</code></pre><p><b>Takeaway:</b> A healthy database can still be filling its disk. Check what each slot is holding back.</p></details>
-<details class="case"><summary><span>☁️ Azure</span>WAL growth during a multi-terabyte Oracle to PostgreSQL migration</summary><ol><li>Storage grew quickly during the data load on an Azure server with high availability (HA) enabled.</li><li>Traced the retained WAL to an internal slot created by Azure for HA, which should not be dropped by hand.</li><li>The cloud provider’s support explained that it was consuming WAL more slowly than the load produced it.</li><li>HA was temporarily disabled, which removed the slot and released the pressure. The trade-off is no standby during that time.</li><li>HA was later found enabled again, not by our team; automation or policy was a possible cause. With enough storage, the customer kept it on and the load completed.</li></ol><p><b>Takeaway:</b> Plan HA and storage headroom before a bulk load, and check what automation might change.</p></details>
-<details class="case"><summary><span>🔐 Restore</span>Dump and restore failed with permission denied</summary><ol><li>The dump was taken as the PostgreSQL superuser and restored as a different user.</li><li>The errors were mostly on large objects, which the target user had no rights to.</li><li>Created a function to grant the permissions, then repeated the dump and restore.</li></ol><p><b>Takeaway:</b> Check ownership and large-object privileges before migrating.</p></details>
-<details class="case"><summary><span>🔌 Connections</span>Users could not connect because slots were full</summary><ol><li>Reviewed sessions and cleared idle connections.</li><li>Kept a server restart as the last resort.</li></ol><p><b>Takeaway:</b> Find out who holds the connections before raising limits or restarting.</p></details>
-<details class="case"><summary><span>🌙 DR</span>Midnight Pgpool-II failover</summary><ol><li>Handled the failover and raised an emergency change request.</li><li>Rebuilt the disconnected old primary as a standby.</li><li>Restored high availability.</li></ol><p><b>Takeaway:</b> A failover is finished only when redundancy is back.</p></details>
-<details class="case"><summary><span>🔗 FDW</span>Foreign data connection broke after an IP change</summary><ol><li>Investigated an Oracle to PostgreSQL foreign data wrapper connection failure.</li><li>Updated the foreign server with the new IP address and requested the firewall rule change.</li><li>Kept the customer informed and provided root cause analysis.</li></ol><p><b>Takeaway:</b> Network changes need a matching database and firewall checklist.</p></details>
-<p class="more">Also handled: PostgreSQL to PostgreSQL migrations with validation checks, Azure read-only mode at 95% storage (raised with Microsoft support), timeline-switch alerts, authentication failures and connectivity issues.</p></section>
-<section class="section-wrap section-block" id="writing"><div class="section-heading"><div><span class="section-kicker">PUBLISHED WRITING</span><h2>What I<br><em>write about.</em></h2></div></div><div class="posts"><a class="post" href="https://www.cybertec-postgresql.com/en/postgresql-monitoring-is-not-the-same-as-understanding-an-incident/" target="_blank" rel="noopener"><span>CYBERTEC BLOG · DECEMBER 2026</span><h3>PostgreSQL Monitoring Is Not the Same as Understanding an Incident</h3><p>Why an alert is only the start: live evidence disappears, so capture it and keep what you observed apart from what you suspect.</p><b>Read article ↗</b></a><a class="post" href="https://dbakiran.blogspot.com/p/resolving-replica-error-error-canceling.html" target="_blank" rel="noopener"><span>PERSONAL BLOG</span><h3>Resolving “canceling statement due to conflict with recovery”</h3><p>Why queries on a standby get cancelled, and the settings that reduce it.</p><b>Read article ↗</b></a></div></section>
-<section class="section-wrap section-block" id="projects">
+      <section class="section-wrap section-block" id="projects">
         <div class="section-heading">
           <div>
             <span class="section-kicker">04 — SELECTED WORK</span>
